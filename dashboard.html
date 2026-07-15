@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MDI TACK – Action Plan Admin Portal</title>
+<meta name="description" content="Portal admin MDI TACK untuk mengelola Action Plan peserta training.">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%230f172a'/%3E%3Ctext%20x='50'%20y='72'%20font-size='60'%20text-anchor='middle'%20fill='%23f97316'%20font-family='Arial,sans-serif'%20font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MDI TACK – Action Plan Admin Portal">
+<meta property="og:description" content="Portal admin MDI TACK untuk mengelola Action Plan peserta training.">
+<meta property="og:image" content="Asset%208-8.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
@@ -207,6 +216,8 @@ body {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
+button.kpi { font: inherit; color: inherit; text-align: left; width: 100%; display: block; -webkit-appearance: none; appearance: none; }
+.kpi:focus-visible { outline: 2px solid var(--mdi-orange); outline-offset: 2px; }
 .kpi::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: var(--radius-md) var(--radius-md) 0 0; }
 .kpi.kpi-total::after { background: var(--mdi-dark); }
 .kpi.kpi-ap::after { background: var(--mdi-orange); }
@@ -925,7 +936,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
     </div>
   </div>
   
-  <div class="sidebar-menu">
+  <div class="sidebar-menu" role="navigation" aria-label="Navigasi utama">
     <button class="menu-btn active" id="menu-tracker" onclick="switchTab('tracker')">
       <span>📋</span> Dashboard Admin
     </button>
@@ -950,10 +961,10 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
 </div>
 
 <!-- MAIN WORKSPACE -->
-<div class="main-content">
+<div class="main-content" role="main">
   <!-- Topbar -->
-  <div class="main-topbar">
-    <div class="page-title" id="page-head-title">Dashboard Admin <em id="head-form-title">-</em></div>
+  <div class="main-topbar" role="banner">
+    <h1 class="page-title" id="page-head-title">Dashboard Admin <em id="head-form-title">-</em></h1>
     <div class="topbar-actions">
       <button class="btn btn-primary" onclick="openShareModal()" style="background:var(--mdi-orange); border-color:var(--mdi-orange);">🔗 Bagikan Formulir</button>
     </div>
@@ -966,40 +977,40 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
     <div id="section-tracker" class="view-section active">
       <!-- mini KPIs -->
       <div class="kpi-row">
-        <div class="kpi kpi-total" onclick="filterStatus('ALL')">
+        <button type="button" class="kpi kpi-total" onclick="filterStatus('ALL')">
           <div class="kpi-lbl">Total Participants</div>
           <div class="kpi-val" id="kpi-total">-</div>
-        </div>
+        </button>
         <div class="kpi kpi-ap">
           <div class="kpi-lbl">ACTION PLANS</div>
           <div class="kpi-val" id="kpi-ap">-</div>
         </div>
-        <div class="kpi kpi-done" onclick="filterStatus('done')">
+        <button type="button" class="kpi kpi-done" onclick="filterStatus('done')">
           <div class="kpi-lbl">Completed (Selesai)</div>
           <div class="kpi-val" id="kpi-done">-</div>
-        </div>
-        <div class="kpi kpi-prog" onclick="filterStatus('prog')">
+        </button>
+        <button type="button" class="kpi kpi-prog" onclick="filterStatus('prog')">
           <div class="kpi-lbl">In Progress</div>
           <div class="kpi-val" id="kpi-prog">-</div>
-        </div>
+        </button>
         <div class="kpi kpi-tracking" style="padding:12px;">
           <div class="kpi-lbl">Tracking</div>
           <div style="display:flex; align-items:center; gap:10px;">
             <div style="flex-shrink:0;">
-              <div id="kpi-donut" style="margin-top:8px; width:48px; height:48px; border-radius:50%; background: conic-gradient(var(--done) 0% 0%, var(--prog) 0% 100%); display:flex; align-items:center; justify-content:center; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
-                 <div id="kpi-donut-text" style="width:34px; height:34px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:11px; color:var(--mdi-navy);">0%</div>
+              <div id="kpi-donut" role="img" aria-label="Tracking: 0% Selesai, 0% In Progress" style="margin-top:8px; width:48px; height:48px; border-radius:50%; background: conic-gradient(var(--done) 0% 0%, var(--prog) 0% 100%); display:flex; align-items:center; justify-content:center; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                 <div id="kpi-donut-text" aria-hidden="true" style="width:34px; height:34px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:11px; color:var(--mdi-navy);">0%</div>
               </div>
             </div>
             <div style="display:flex; flex-direction:column; gap:8px; margin-top: 14px;">
               <div style="display:flex; align-items:flex-start; gap:4px;">
-                <span style="color:var(--prog); font-size:12px; margin-top:-2px;">●</span>
+                <span aria-hidden="true" style="color:var(--prog); font-size:12px; margin-top:-2px;">●</span>
                 <div>
                   <div style="font-size:10px; color:var(--mdi-muted); font-weight:600; line-height:1;">In Progress</div>
                   <div id="kpi-prog-lbl" style="font-size:11px; font-weight:700; color:var(--mdi-navy); line-height:1; margin-top:2px;">0 (0%)</div>
                 </div>
               </div>
               <div style="display:flex; align-items:flex-start; gap:4px;">
-                <span style="color:var(--done); font-size:12px; margin-top:-2px;">●</span>
+                <span aria-hidden="true" style="color:var(--done); font-size:12px; margin-top:-2px;">●</span>
                 <div>
                   <div style="font-size:10px; color:var(--mdi-muted); font-weight:600; line-height:1;">Completed</div>
                   <div id="kpi-done-lbl" style="font-size:11px; font-weight:700; color:var(--mdi-navy); line-height:1; margin-top:2px;">0 (0%)</div>

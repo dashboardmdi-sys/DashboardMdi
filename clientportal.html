@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MDI TACK - Client Viewer Portal</title>
+  <meta name="description" content="Portal klien MDI TACK — pantau progres Action Plan peserta training Anda.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%230f172a'/%3E%3Ctext%20x='50'%20y='72'%20font-size='60'%20text-anchor='middle'%20fill='%23f97316'%20font-family='Arial,sans-serif'%20font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MDI TACK - Client Viewer Portal">
+  <meta property="og:description" content="Portal klien MDI TACK — pantau progres Action Plan peserta training Anda.">
+  <meta property="og:image" content="Asset%208-8.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
 :root {
@@ -478,6 +487,8 @@ body {
 .kpi { background: var(--card-bg); border: 1px solid var(--mdi-border); padding: 20px; border-radius: 12px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
 .kpi:hover { background: #f8fafc; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
 .kpi.active-filter { border-color: var(--mdi-orange); box-shadow: 0 0 0 1px var(--mdi-orange), 0 4px 15px rgba(0,0,0,0.1); background: #fff5f0; }
+button.kpi { font: inherit; color: inherit; text-align: left; width: 100%; display: block; -webkit-appearance: none; appearance: none; }
+.kpi:focus-visible { outline: 2px solid var(--mdi-orange); outline-offset: 2px; }
 .kpi-lbl { font-size: 12px; font-weight: 700; color: var(--mdi-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
 .kpi-val { font-size: 32px; font-weight: 800; color: var(--mdi-ink); margin-bottom: 4px; }
 .kpi-val.highlight { color: var(--mdi-orange); }
@@ -928,7 +939,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
   </style>
 
   <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleMenu()"></div>
-  <div id="offcanvas-menu" class="sliding-sidebar">
+  <div id="offcanvas-menu" class="sliding-sidebar" role="navigation" aria-label="Menu utama">
     <div class="sidebar-header">
       <div id="sidebar-client-name" class="dd-client-name" style="margin:0; border:none; padding:0;">CLIENT NAME</div>
       <button class="sidebar-close-btn" onclick="toggleMenu()" aria-label="Tutup Sidebar">✕</button>
@@ -942,8 +953,8 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
     </div>
   </div>
 
-  <div id="login-view">
-    
+  <div id="login-view" role="main">
+
     <!-- LEFT SIDE -->
     <div class="login-split-left">
       <!-- Abstract subtle circles -->
@@ -954,7 +965,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
       <div class="login-form-box">
         <div style="text-align: center; margin-bottom: 40px;">
           <img src="Asset 7-0.png" alt="MDI Logo" style="height: 60px; margin-bottom: 16px;">
-          <h2 style="color: var(--mdi-navy); font-size: 20px; font-weight: 600; margin: 0; letter-spacing: -0.5px;">Log in On Action Plan</h2>
+          <h1 style="color: var(--mdi-navy); font-size: 20px; font-weight: 600; margin: 0; letter-spacing: -0.5px;">Log in On Action Plan</h1>
         </div>
         
         <div style="margin-bottom: 24px;">
@@ -1012,7 +1023,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
   </div>
   
   <div id="profile-view" style="display:none;">
-    <div class="pv-header">
+    <div class="pv-header" role="banner">
       <div class="pv-brand">
         <div class="menu-wrapper">
           <button class="menu-btn" onclick="toggleMenu()"><span>≡</span> Menu</button>
@@ -1036,7 +1047,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
             <div class="db-badge">Client Portal</div>
             <div class="db-date" id="db-date-display"></div>
           </div>
-          <div class="db-title"><span id="pv-greeting" style="color: #fff;">Selamat Siang,</span><br><span id="pv-client-name">(Nama Client)</span></div>
+          <h1 class="db-title"><span id="pv-greeting" style="color: #fff;">Selamat Siang,</span><br><span id="pv-client-name">(Nama Client)</span></h1>
           <p class="db-desc">Selamat datang di portal pemantauan program Action Plan. Berikut ringkasan progress seluruh program Anda.</p>
           <div class="db-stats">
             <div class="db-stat-inline">
@@ -1047,8 +1058,8 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
       </div>
     </div>
     
-    <div class="pv-container">
-      
+    <div class="pv-container" role="main">
+
       <div class="ap-list-header">
         <span>Action Plan</span>
       </div>
@@ -1108,7 +1119,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
 <div id="dashboard-view" style="display:none;">
 
     <!-- TOPBAR -->
-    <div class="topbar">
+    <div class="topbar" role="banner">
       <div class="brand">
         <img src="Asset%207-0.png" alt="MDI Logo" style="height: 28px; object-fit: contain; margin-right: 8px;">
         <div class="brand-name" id="viewer-brand-name">
@@ -1151,47 +1162,47 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
       </div>
     </div>
 
-    <div class="body-wrap">
+    <div class="body-wrap" role="main">
       <!-- Executive KPIs -->
       <div class="kpi-row">
-        <div class="kpi kpi-total active-filter" onclick="filterStatus('ALL')">
+        <button type="button" class="kpi kpi-total active-filter" aria-pressed="true" onclick="filterStatus('ALL')">
           <div class="kpi-lbl">Total Participants</div>
           <div class="kpi-val" id="k-total">-</div>
           <div class="kpi-sub">Participants</div>
-        </div>
+        </button>
         <div class="kpi kpi-ap">
           <div class="kpi-lbl">ACTION PLANS</div>
           <div class="kpi-val" id="k-ap">-</div>
           <div class="kpi-sub" id="k-ap-avg">3 per participant</div>
         </div>
-        <div class="kpi kpi-done" onclick="filterStatus('done')">
+        <button type="button" class="kpi kpi-done" aria-pressed="false" onclick="filterStatus('done')">
           <div class="kpi-lbl">Completed (Selesai)</div>
           <div class="kpi-val" id="k-done">-</div>
           <div class="kpi-sub" id="k-done-pct">-% of batch</div>
-        </div>
-        <div class="kpi kpi-prog" onclick="filterStatus('prog')">
+        </button>
+        <button type="button" class="kpi kpi-prog" aria-pressed="false" onclick="filterStatus('prog')">
           <div class="kpi-lbl">In Progress</div>
           <div class="kpi-val" id="k-prog">-</div>
           <div class="kpi-sub" id="k-prog-pct">-% of batch</div>
-        </div>
+        </button>
         <div class="kpi kpi-tracking" style="padding:12px;">
           <div class="kpi-lbl">Tracking</div>
           <div style="display:flex; align-items:center; gap:10px;">
             <div style="flex-shrink:0;">
-              <div id="kpi-donut" style="margin-top:8px; width:48px; height:48px; border-radius:50%; background: conic-gradient(var(--done) 0% 0%, var(--prog) 0% 100%); display:flex; align-items:center; justify-content:center; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
-                 <div id="kpi-donut-text" style="width:34px; height:34px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:11px; color:var(--mdi-navy);">0%</div>
+              <div id="kpi-donut" role="img" aria-label="Tracking: 0% Selesai, 0% In Progress" style="margin-top:8px; width:48px; height:48px; border-radius:50%; background: conic-gradient(var(--done) 0% 0%, var(--prog) 0% 100%); display:flex; align-items:center; justify-content:center; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                 <div id="kpi-donut-text" aria-hidden="true" style="width:34px; height:34px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:11px; color:var(--mdi-navy);">0%</div>
               </div>
             </div>
             <div style="display:flex; flex-direction:column; gap:8px; margin-top: 14px;">
               <div style="display:flex; align-items:flex-start; gap:4px;">
-                <span style="color:var(--prog); font-size:12px; margin-top:-2px;">●</span>
+                <span aria-hidden="true" style="color:var(--prog); font-size:12px; margin-top:-2px;">●</span>
                 <div>
                   <div style="font-size:10px; color:var(--mdi-muted); font-weight:600; line-height:1;">In Progress</div>
                   <div id="kpi-prog-lbl" style="font-size:11px; font-weight:700; color:var(--mdi-navy); line-height:1; margin-top:2px;">0 (0%)</div>
                 </div>
               </div>
               <div style="display:flex; align-items:flex-start; gap:4px;">
-                <span style="color:var(--done); font-size:12px; margin-top:-2px;">●</span>
+                <span aria-hidden="true" style="color:var(--done); font-size:12px; margin-top:-2px;">●</span>
                 <div>
                   <div style="font-size:10px; color:var(--mdi-muted); font-weight:600; line-height:1;">Completed</div>
                   <div id="kpi-done-lbl" style="font-size:11px; font-weight:700; color:var(--mdi-navy); line-height:1; margin-top:2px;">0 (0%)</div>
@@ -1814,6 +1825,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
         if (donut && donutText) {
           donut.style.background = `conic-gradient(var(--done) 0% ${cDonePct}%, var(--prog) ${cDonePct}% 100%)`;
           donutText.textContent = `${cDonePct}%`;
+          donut.setAttribute('aria-label', `Tracking: ${cDonePct}% Selesai, ${cProgPct}% In Progress`);
         }
         if (progLbl && doneLbl) {
           progLbl.textContent = `${prog} (${cProgPct}%)`;
@@ -1824,6 +1836,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
         if (activeStatus === 'ALL') document.querySelector('.kpi-row .kpi-total').classList.add('active-filter');
         else if (activeStatus === 'done') document.querySelector('.kpi-row .kpi-done').classList.add('active-filter');
         else if (activeStatus === 'prog') document.querySelector('.kpi-row .kpi-prog').classList.add('active-filter');
+        document.querySelectorAll('.kpi-row button.kpi').forEach(k => k.setAttribute('aria-pressed', k.classList.contains('active-filter') ? 'true' : 'false'));
 
         renderTable();
       }
@@ -1836,6 +1849,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
         if (status === 'ALL') document.querySelector('.kpi-row .kpi-total').classList.add('active-filter');
         else if (status === 'done') document.querySelector('.kpi-row .kpi-done').classList.add('active-filter');
         else if (status === 'prog') document.querySelector('.kpi-row .kpi-prog').classList.add('active-filter');
+        document.querySelectorAll('.kpi-row button.kpi').forEach(k => k.setAttribute('aria-pressed', k.classList.contains('active-filter') ? 'true' : 'false'));
         renderTable();
       }
 
