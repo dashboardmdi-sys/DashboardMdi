@@ -977,7 +977,7 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
     <div id="section-tracker" class="view-section active">
       <!-- mini KPIs -->
       <div class="kpi-row">
-        <button type="button" class="kpi kpi-total" onclick="filterStatus('ALL')">
+        <button type="button" class="kpi kpi-total active-filter" aria-pressed="true" onclick="filterStatus('ALL')">
           <div class="kpi-lbl">Total Participants</div>
           <div class="kpi-val" id="kpi-total">-</div>
         </button>
@@ -985,11 +985,11 @@ h3 { font-size: 20px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
           <div class="kpi-lbl">ACTION PLANS</div>
           <div class="kpi-val" id="kpi-ap">-</div>
         </div>
-        <button type="button" class="kpi kpi-done" onclick="filterStatus('done')">
+        <button type="button" class="kpi kpi-done" aria-pressed="false" onclick="filterStatus('done')">
           <div class="kpi-lbl">Completed (Selesai)</div>
           <div class="kpi-val" id="kpi-done">-</div>
         </button>
-        <button type="button" class="kpi kpi-prog" onclick="filterStatus('prog')">
+        <button type="button" class="kpi kpi-prog" aria-pressed="false" onclick="filterStatus('prog')">
           <div class="kpi-lbl">In Progress</div>
           <div class="kpi-val" id="kpi-prog">-</div>
         </button>
