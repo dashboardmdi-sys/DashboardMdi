@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Feedback Fasilitator — Template A4</title>
+<style>
+/* ============================================================
+   TEMPLATE LAPORAN A4 — Arial 12pt
+   Cetak: Ctrl/Cmd + P  →  Tujuan "Save as PDF"  →  Margins: Default
+   JANGAN pakai html2canvas/jsPDF. Itu merasterisasi halaman jadi
+   gambar lalu memotongnya buta — penyebab layout berantakan,
+   teks terpotong, dan ruang kosong besar di bawah halaman.
+   ============================================================ */
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 16mm;        /* kop & footer ikut arus, bukan di margin */
+}
+
+:root {
+  --navy:   #0f172a;
+  --orange: #f97316;
+  --ink:    #1f2937;
+  --line:   #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12pt;
+  line-height: 1.55;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;   /* warna & background ikut tercetak */
+  print-color-adjust: exact;
+}
+
+/* ============================================================
+   KUNCI 1 — Kop & footer berulang di SETIAP halaman.
+   Memakai <thead>/<tfoot>: berbeda dari `position: fixed`,
+   keduanya MENYISAKAN ruang, jadi tidak ada isi yang tertutup.
+   (Dengan position:fixed, baris yang pas di batas halaman hilang
+   tertimpa footer — sudah diuji.)
+   ============================================================ */
+table.lembar { width: 100%; border-collapse: collapse; }
+table.lembar > thead { display: table-header-group; }
+table.lembar > tfoot { display: table-footer-group; }
+table.lembar > thead td,
+table.lembar > tfoot td,
+table.lembar > tbody td { padding: 0; }
+
+/* ---------- Kop ---------- */
+.kop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 7pt;
+  border-bottom: 1.5pt solid var(--line);
+  margin-bottom: 14pt;
+}
+.kop-logo  { height: 32px; }
+.kop-klien { font-size: 11pt; font-weight: bold; color: var(--navy); }
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 12pt;
+  background: var(--orange);
+  color: #fff;
+  padding: 5pt 10pt;
+  font-size: 7.5pt;
+  line-height: 1.35;
+}
+.footer strong { font-size: 8pt; }
+
+/* ---------- Judul ---------- */
+h1.judul {
+  font-size: 13pt;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: .4pt;
+  color: var(--navy);
+  margin: 0 0 14pt;
+  break-after: avoid;  page-break-after: avoid;
+}
+
+/* ============================================================
+   KUNCI 2 — Kartu panjang BOLEH terpotong antar halaman.
+   Kalau dikunci `break-inside: avoid`, kartu yang tidak muat
+   melompat utuh ke halaman berikutnya dan meninggalkan ruang
+   kosong besar. Yang dikunci hanya blok kecil yang memang tidak
+   boleh terbelah: kepala kartu, kotak penutup, tanda tangan.
+   ============================================================ */
+.kartu {
+  border: 1.5pt solid var(--orange);
+  border-radius: 8pt;
+  padding: 14pt 16pt;
+  margin-bottom: 14pt;
+}
+.kartu-kepala {
+  display: flex;
+  align-items: center;
+  gap: 10pt;
+  margin-bottom: 10pt;
+  break-inside: avoid;  page-break-inside: avoid;
+  break-after:  avoid;  page-break-after:  avoid;   /* nempel ke paragraf pertama */
+}
+.avatar {
+  width: 34pt; height: 34pt;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5pt solid var(--orange);
+  background: #f3f4f6;
+  flex: 0 0 auto;
+}
+.nama  { font-size: 12pt; font-weight: bold; color: var(--navy); line-height: 1.2; }
+.peran { font-size: 10pt; color: var(--orange); }
+
+.kartu p { margin: 0 0 9pt; text-align: justify; }
+
+/* ---------- Kotak penutup ---------- */
+.penutup {
+  background: #fff7ed;
+  border-left: 3pt solid var(--orange);
+  padding: 10pt 12pt;
+  margin: 12pt 0;
+  break-inside: avoid;  page-break-inside: avoid;
+}
+.penutup-label { font-weight: bold; color: var(--navy); margin-bottom: 3pt; }
+
+/* ---------- Tanda tangan ---------- */
+.ttd {
+  margin-top: 16pt;
+  text-align: right;
+  break-inside: avoid;  page-break-inside: avoid;
+}
+.ttd .nama  { font-size: 11pt; }
+.ttd .peran { font-size:  9pt; }
+
+/* ============================================================
+   KUNCI 3 — Cegah halaman kosong di akhir.
+   Margin elemen terakhir meluber melewati batas area isi dan
+   memaksa satu halaman tambahan yang hanya berisi kop & footer.
+   ============================================================ */
+.isi > *:last-child            { margin-bottom: 0; }
+.isi > *:last-child > *:last-child { margin-bottom: 0; }
+
+/* ---------- Aturan anti-berantakan umum ---------- */
+p { orphans: 3; widows: 3; }                 /* tak ada baris yatim di ujung halaman */
+h2, h3 { break-after: avoid; page-break-after: avoid; }
+img { max-width: 100%; }
+table.data { border-collapse: collapse; width: 100%; }
+table.data thead { display: table-header-group; }   /* header tabel diulang */
+table.data tr, table.data td, table.data th {
+  break-inside: avoid; page-break-inside: avoid;
+}
+
+/* Tidak ada `page-break-after: always` di file ini — itulah sebabnya
+   isi mengalir mengisi kertas. Kalau SATU bagian memang wajib mulai
+   di halaman baru, pakai class ini seperlunya, jangan di semua seksi: */
+.halaman-baru { break-before: page; page-break-before: always; }
+
+/* ---------- Pratinjau layar: tampil seperti kertas ---------- */
+@media screen {
+  body { background: #eef2f7; padding: 24px 0; }
+  .lembar-wrap {
+    width: 210mm; min-height: 297mm;
+    margin: 0 auto; padding: 14mm 16mm;
+    background: #fff;
+    box-shadow: 0 2px 20px rgba(0,0,0,.14);
+  }
+}
+@media print {
+  .lembar-wrap { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  .no-print { display: none !important; }
+}
+
+.bar-cetak { position: fixed; top: 16px; right: 16px; z-index: 99; }
+.bar-cetak button {
+  font-family: Arial, sans-serif; font-size: 13px; font-weight: bold;
+  background: var(--orange); color: #fff; border: none;
+  padding: 10px 18px; border-radius: 8px; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+</style>
+</head>
+<body>
+
+<div class="bar-cetak no-print">
+  <button onclick="window.print()">Cetak / Simpan PDF</button>
+</div>
+
+<div class="lembar-wrap">
+<table class="lembar">
+
+  <thead>
+    <tr><td>
+      <div class="kop">
+        <img class="kop-logo" src="Asset 8-8.png" alt="MDI">
+        <div class="kop-klien">Noble Padel</div>
+      </div>
+    </td></tr>
+  </thead>
+
+  <tfoot>
+    <tr><td>
+      <div class="footer">
+        <strong>Management Development International</strong><br>
+        Jl. Senayan Blok XYZ No. 28-29 — RB. Pergudangan Jakarta Barat 11170
+      </div>
+    </td></tr>
+  </tfoot>
+
+  <tbody>
+    <tr><td class="isi">
+
+      <h1 class="judul">FEEDBACK DARI FASILITATOR</h1>
+
+      <!-- ===== CONTOH ISI — ganti dengan data asli Anda ===== -->
+      <div class="kartu">
+        <div class="kartu-kepala">
+          <img class="avatar" src="Asset 7-0.png" alt="">
+          <div>
+            <div class="nama">Arif Hidayat</div>
+            <div class="peran">Fasilitator</div>
+          </div>
+        </div>
+
+        <p>Merupakan pengalaman yang menyenangkan dapat mendampingi tim Noble Padel
+        dalam sesi <em>Serve with Excellence: Professional Service &amp; Customer
+        Experience</em>. Batch 1 menunjukkan engagement yang konsisten sepanjang sesi,
+        dari pagi hingga sore. Meskipun ruang training cukup terbatas, hal tersebut
+        tidak mengurangi dinamika pembelajaran. Peserta relatif terbuka mengikuti
+        aktivitas, diskusi, maupun praktik yang diberikan.</p>
+
+        <p>Sesi dibuka dengan <em>Secret Friend</em>, sebuah aktivitas sederhana yang
+        menjadi fondasi pesan utama training: service tidak selalu dimulai dari
+        permintaan customer, tetapi dari kemauan kita membuat orang lain merasa lebih
+        nyaman. Dari sini pembelajaran diarahkan pada <em>Service Starts with Me</em>,
+        termasuk pentingnya professional attitude dan pemahaman bahwa service adalah
+        kebiasaan, bukan sekadar prosedur.</p>
+
+        <p>Salah satu bagian yang menurut saya paling strategis adalah
+        <em>Customer Journey</em>. Peserta diajak melihat pengalaman customer sebagai
+        satu rangkaian utuh, bukan kumpulan tugas Reception dan Ball Boy yang berdiri
+        sendiri. Di sinilah kualitas service tidak hanya ditentukan oleh bagaimana
+        masing-masing orang menjalankan tugasnya, tetapi juga bagaimana mereka saling
+        handover, berbagi informasi, dan mengantisipasi perjalanan customer.</p>
+
+        <p>Pembelajaran kemudian diperkuat melalui <em>Grooming &amp; Professional
+        Presence</em> dan roleplay pada berbagai touchpoint customer. Praktik membantu
+        peserta menerjemahkan konsep menjadi perilaku yang lebih konkret, termasuk
+        penggunaan greeting sederhana dalam bahasa Inggris.</p>
+      </div>
+
+      <div class="kartu">
+        <div class="kartu-kepala">
+          <div>
+            <div class="nama">Lanjutan Ulasan</div>
+            <div class="peran">Arif Hidayat — Fasilitator</div>
+          </div>
+        </div>
+
+        <p>Dari perspektif trainer, fondasi awareness peserta sudah mulai terbentuk.
+        Tantangan berikutnya adalah memastikan awareness tersebut menjadi kebiasaan
+        operasional. Fokus yang perlu terus diperkuat adalah proactive service,
+        ownership, dan kualitas handover antara Reception dan Ball Boy. Di titik ini
+        peran leader dan reinforcement setelah training menjadi sangat penting agar
+        pembelajaran tidak berhenti di ruang kelas.</p>
+
+        <div class="penutup">
+          <div class="penutup-label">Penutup / Rekomendasi</div>
+          Terima kasih atas kepercayaan yang diberikan. Kami merekomendasikan sesi
+          penguatan lanjutan dalam 4–6 minggu ke depan untuk mengukur konsistensi
+          penerapan di lapangan.
+        </div>
+
+        <div class="ttd">
+          <div class="nama">Arif Hidayat</div>
+          <div class="peran">Fasilitator</div>
+        </div>
+      </div>
+      <!-- ===== AKHIR CONTOH ISI ===== -->
+
+    </td></tr>
+  </tbody>
+
+</table>
+</div>
+
+</body>
+</html>
